@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  books.xsd - XML Schema for XML Book Records
+  Stricter than the DTD: it also checks data types and allowed values
+  (ID pattern, year range, category and language lists).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Book ID: "BK" followed by exactly 3 digits, e.g. BK001 -->
+  <xs:simpleType name="BookIdType">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="BK[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Text that cannot be empty -->
+  <xs:simpleType name="NonEmptyText">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Publication year: four digits between 1450 and 2026 -->
+  <xs:simpleType name="YearType">
+    <xs:restriction base="xs:gYear">
+      <xs:minInclusive value="1450"/>
+      <xs:maxInclusive value="2026"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CategoryType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Fiction"/>
+      <xs:enumeration value="Science"/>
+      <xs:enumeration value="Technology"/>
+      <xs:enumeration value="History"/>
+      <xs:enumeration value="Biography"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LanguageType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="English"/>
+      <xs:enumeration value="Hindi"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Description: between 20 and 500 characters -->
+  <xs:simpleType name="DescriptionType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="20"/>
+      <xs:maxLength value="500"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="catalogue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="book" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="title" type="NonEmptyText"/>
+              <xs:element name="authors">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="author" type="NonEmptyText" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="publisher"   type="NonEmptyText"/>
+              <xs:element name="year"        type="YearType"/>
+              <xs:element name="category"    type="CategoryType"/>
+              <xs:element name="language"    type="LanguageType"/>
+              <xs:element name="description" type="DescriptionType"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="BookIdType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:string" use="required"/>
+      <xs:attribute name="type" type="xs:string" default="sample"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="List the sample books written by a selected author.">
+  <title>Authors | XML Book Records</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="authors">
+
+  <!-- ===== Header & navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" title="Back to the Book Records home page">
+        <span class="brand-mark">&lt;/&gt;</span> XML Book Records
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogue.html">Catalogue</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Book Details</a></li>
+        <li><a href="authors.html" aria-current="page">Authors</a></li>
+        <li><a href="structure.html">Record Structure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumb">
+    <a href="index.html">&larr; Book Records Home</a> &nbsp;/&nbsp; <span id="crumb-current">Authors</span>
+  </div>
+
+  <main>
+    <div class="container">
+      <noscript><p class="notice">Please enable JavaScript to load the book records from the XML file.</p></noscript>
+
+      <h1>Books by Author</h1>
+      <p class="lead">Choose an author to list every book they wrote or co-wrote in the sample collection.</p>
+
+      <!-- Books by a selected author (req 18) -->
+      <form class="controls" onsubmit="return false" aria-label="Choose an author">
+        <div class="control">
+          <label for="author-select">Author</label>
+          <select id="author-select"></select>
+        </div>
+      </form>
+      <div id="author-result" aria-live="polite"></div>
+
+      <h2>All authors in the collection</h2>
+      <ul id="author-list" style="columns:2 260px;padding-left:1.2rem"></ul>
+    </div>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sample-note">
+        <p><strong>Sample collection notice:</strong> The catalogue shown on this website is a sample collection of
+          <span class="js-total">18</span> book records created for a student project. It is not a real library
+          or shop inventory, and the records are for demonstration only.</p>
+        <p>All records are stored in <code>data/books.xml</code> and checked against <code>books.dtd</code> and <code>books.xsd</code>.</p>
+      </div>
+      <div>
+        <p><a href="index.html">&larr; Return to Book Records Home</a></p>
+        <p>Project 17 &middot; XML Book Records</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/books-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

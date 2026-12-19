@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XML Book Records - Sample Collection
+  ====================================
+  This file is the single source of all book data used by the website.
+  Each <book> element is one book record. Its structure is defined in
+  books.dtd and books.xsd (in this same folder).
+
+  NOTE: This is a SAMPLE collection made for a student project.
+-->
+<!DOCTYPE catalogue SYSTEM "books.dtd">
+<catalogue name="XML Book Records" type="sample">
+
+  <!-- ===================== FICTION ===================== -->
+  <book id="BK001">
+    <title>Pride and Prejudice</title>
+    <authors>
+      <author>Jane Austen</author>
+    </authors>
+    <publisher>T. Egerton</publisher>
+    <year>1813</year>
+    <category>Fiction</category>
+    <language>English</language>
+    <description>A witty novel of manners set in rural England. Elizabeth Bennet and the proud Mr Darcy misjudge each other badly before slowly learning to see past first impressions, pride and social class.</description>
+  </book>
+
+  <book id="BK002">
+    <title>Emma</title>
+    <authors>
+      <author>Jane Austen</author>
+    </authors>
+    <publisher>John Murray</publisher>
+    <year>1815</year>
+    <category>Fiction</category>
+    <language>English</language>
+    <description>Emma Woodhouse is clever, rich and sure she knows best, especially about other people's love lives. Her matchmaking schemes keep going wrong until she finally recognises her own feelings.</description>
+  </book>
+
+  <book id="BK003">
+    <title>Godan</title>
+    <authors>
+      <author>Munshi Premchand</author>
+    </authors>
+    <publisher>Saraswati Press</publisher>
+    <year>1936</year>
+    <category>Fiction</category>
+    <language>Hindi</language>
+    <description>The story of Hori, a poor farmer whose lifelong dream is to own a cow. Through his struggles with debt and village society, the novel paints a powerful picture of rural India in the 1930s.</description>
+  </book>
+
+  <book id="BK004">
+    <title>Malgudi Days</title>
+    <authors>
+      <author>R. K. Narayan</author>
+    </authors>
+    <publisher>Indian Thought Publications</publisher>
+    <year>1943</year>
+    <category>Fiction</category>
+    <language>English</language>
+    <description>A collection of short stories set in Malgudi, an imaginary small town in South India. Each story captures the humour and quiet drama in the lives of ordinary people.</description>
+  </book>
+
+  <book id="BK005">
+    <title>The Guide</title>
+    <authors>
+      <author>R. K. Narayan</author>
+    </authors>
+    <publisher>Methuen</publisher>
+    <year>1958</year>
+    <category>Fiction</category>
+    <language>English</language>
+    <description>Raju, a former tourist guide just out of prison, is mistaken for a holy man by villagers. As their faith in him grows, he is pushed into a role he never planned to play.</description>
+  </book>
+
+  <book id="BK006">
+    <title>Raag Darbari</title>
+    <authors>
+      <author>Shrilal Shukla</author>
+    </authors>
+    <publisher>Rajkamal Prakashan</publisher>
+    <year>1968</year>
+    <category>Fiction</category>
+    <language>Hindi</language>
+    <description>A sharp satire on life in Shivpalganj, a fictional village in Uttar Pradesh. Through local politics, a college and a cooperative society, it exposes corruption with dark humour.</description>
+  </book>
+
+  <!-- ===================== SCIENCE ===================== -->
+  <book id="BK007">
+    <title>On the Origin of Species</title>
+    <authors>
+      <author>Charles Darwin</author>
+    </authors>
+    <publisher>John Murray</publisher>
+    <year>1859</year>
+    <category>Science</category>
+    <language>English</language>
+    <description>The landmark work that introduced the theory of evolution by natural selection, explaining how species change over many generations using evidence gathered from nature.</description>
+  </book>
+
+  <book id="BK008">
+    <title>The Selfish Gene</title>
+    <authors>
+      <author>Richard Dawkins</author>
+    </authors>
+    <publisher>Oxford University Press</publisher>
+    <year>1976</year>
+    <category>Science</category>
+    <language>English</language>
+    <description>Explains evolution from the point of view of the gene, showing how behaviours such as cooperation and kindness can arise from genes that simply try to copy themselves.</description>
+  </book>
+
+  <book id="BK009">
+    <title>Cosmos</title>
+    <authors>
+      <author>Carl Sagan</author>
+    </authors>
+    <publisher>Random House</publisher>
+    <year>1980</year>
+    <category>Science</category>
+    <language>English</language>
+    <description>A tour of the universe and of the history of science, from ancient astronomers to space exploration, written to share the wonder of discovery with general readers.</description>
+  </book>
+
+  <book id="BK010">
+    <title>A Brief History of Time</title>
+    <authors>
+      <author>Stephen Hawking</author>
+    </authors>
+    <publisher>Bantam Books</publisher>
+    <year>1988</year>
+    <category>Science</category>
+    <language>English</language>
+    <description>A popular introduction to big questions in physics: the Big Bang, black holes, the nature of time and the search for a single theory that explains the universe.</description>
+  </book>
+
+  <!-- =================== TECHNOLOGY =================== -->
+  <book id="BK011">
+    <title>The C Programming Language</title>
+    <authors>
+      <author>Brian W. Kernighan</author>
+      <author>Dennis M. Ritchie</author>
+    </authors>
+    <publisher>Prentice Hall</publisher>
+    <year>1978</year>
+    <category>Technology</category>
+    <language>English</language>
+    <description>The classic guide to the C language, written by its creators. Short, precise and full of examples, it has taught programming to generations of students.</description>
+  </book>
+
+  <book id="BK012">
+    <title>Structure and Interpretation of Computer Programs</title>
+    <authors>
+      <author>Harold Abelson</author>
+      <author>Gerald Jay Sussman</author>
+    </authors>
+    <publisher>MIT Press</publisher>
+    <year>1985</year>
+    <category>Technology</category>
+    <language>English</language>
+    <description>A famous introductory computer science textbook that teaches how to think about programs, abstraction and computation using the Scheme language.</description>
+  </book>
+
+  <book id="BK013">
+    <title>The Pragmatic Programmer</title>
+    <authors>
+      <author>Andrew Hunt</author>
+      <author>David Thomas</author>
+    </authors>
+    <publisher>Addison-Wesley</publisher>
+    <year>1999</year>
+    <category>Technology</category>
+    <language>English</language>
+    <description>Practical advice for software developers on writing flexible code, avoiding duplication, testing and taking responsibility for their own craft.</description>
+  </book>
+
+  <book id="BK014">
+    <title>Clean Code</title>
+    <authors>
+      <author>Robert C. Martin</author>
+    </authors>
+    <publisher>Prentice Hall</publisher>
+    <year>2008</year>
+    <category>Technology</category>
+    <language>English</language>
+    <description>A handbook on writing code that is easy to read and change, covering good naming, small functions, clear comments and careful error handling.</description>
+  </book>
+
+  <!-- ===================== HISTORY ===================== -->
+  <book id="BK015">
+    <title>The Discovery of India</title>
+    <authors>
+      <author>Jawaharlal Nehru</author>
+    </authors>
+    <publisher>The Signet Press</publisher>
+    <year>1946</year>
+    <category>History</category>
+    <language>English</language>
+    <description>Written while the author was in prison, this book traces India's history, culture and philosophy from ancient times up to the freedom struggle.</description>
+  </book>
+
+  <book id="BK016">
+    <title>Guns, Germs, and Steel</title>
+    <authors>
+      <author>Jared Diamond</author>
+    </authors>
+    <publisher>W. W. Norton</publisher>
+    <year>1997</year>
+    <category>History</category>
+    <language>English</language>
+    <description>Asks why some societies became more powerful than others, and argues that geography, farming and disease shaped human history more than any difference between peoples.</description>
+  </book>
+
+  <book id="BK017">
+    <title>Sapiens: A Brief History of Humankind</title>
+    <authors>
+      <author>Yuval Noah Harari</author>
+    </authors>
+    <publisher>Harvill Secker</publisher>
+    <year>2014</year>
+    <category>History</category>
+    <language>English</language>
+    <description>A sweeping look at the story of our species, from early humans through the farming and scientific revolutions to the modern world.</description>
+  </book>
+
+  <!-- ==================== BIOGRAPHY ==================== -->
+  <book id="BK018">
+    <title>Wings of Fire</title>
+    <authors>
+      <author>A. P. J. Abdul Kalam</author>
+      <author>Arun Tiwari</author>
+    </authors>
+    <publisher>Universities Press</publisher>
+    <year>1999</year>
+    <category>Biography</category>
+    <language>English</language>
+    <description>The autobiography of Dr A. P. J. Abdul Kalam, from his childhood in Rameswaram to his work on India's space and missile programmes.</description>
+  </book>
+
+</catalogue>

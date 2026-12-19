@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How a book record is structured in XML and the rules for valid book information.">
+  <title>Record Structure | XML Book Records</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="structure">
+
+  <!-- ===== Header & navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" title="Back to the Book Records home page">
+        <span class="brand-mark">&lt;/&gt;</span> XML Book Records
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogue.html">Catalogue</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Book Details</a></li>
+        <li><a href="authors.html">Authors</a></li>
+        <li><a href="structure.html" aria-current="page">Record Structure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumb">
+    <a href="index.html">&larr; Book Records Home</a> &nbsp;/&nbsp; <span id="crumb-current">Record Structure</span>
+  </div>
+
+  <main>
+    <div class="container">
+      <noscript><p class="notice">Please enable JavaScript to load the book records from the XML file.</p></noscript>
+
+      <h1>Structure of a Book Record</h1>
+      <p class="lead">All data lives in one XML file, <code>data/books.xml</code>. The root element
+        <code>&lt;catalogue&gt;</code> contains one <code>&lt;book&gt;</code> element for each book.
+        This page explains what a record contains and which rules it must follow.</p>
+
+      <!-- Structure of a record (req 11) -->
+      <h2>Elements of a record</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Element / attribute</th><th scope="col">Label on site</th><th scope="col">Contains</th><th scope="col">Required</th><th scope="col">Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;book id=""&gt;</code></td><td>Book ID</td><td>Unique identifier of the record (attribute)</td><td>Yes, once</td><td><code>BK011</code></td></tr>
+            <tr><td><code>&lt;title&gt;</code></td><td>Title</td><td>Full title of the book</td><td>Yes, once</td><td>The C Programming Language</td></tr>
+            <tr><td><code>&lt;authors&gt;</code></td><td>&ndash;</td><td>Container for one or more <code>&lt;author&gt;</code> elements</td><td>Yes, once</td><td>&ndash;</td></tr>
+            <tr><td><code>&lt;author&gt;</code></td><td>Author(s)</td><td>Name of one author</td><td>Yes, 1 or more</td><td>Dennis M. Ritchie</td></tr>
+            <tr><td><code>&lt;publisher&gt;</code></td><td>Publisher</td><td>Publishing company</td><td>Yes, once</td><td>Prentice Hall</td></tr>
+            <tr><td><code>&lt;year&gt;</code></td><td>Publication year</td><td>Year of first publication (4 digits)</td><td>Yes, once</td><td>1978</td></tr>
+            <tr><td><code>&lt;category&gt;</code></td><td>Category</td><td>Subject group of the book</td><td>Yes, once</td><td>Technology</td></tr>
+            <tr><td><code>&lt;language&gt;</code></td><td>Language</td><td>Language the book is written in</td><td>Yes, once</td><td>English</td></tr>
+            <tr><td><code>&lt;description&gt;</code></td><td>Description</td><td>Short summary of the book</td><td>Yes, once</td><td>The classic guide to&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h2>A real record from the file</h2>
+          <p class="meta" id="sample-caption" style="color:var(--muted)"></p>
+          <pre class="code" id="sample-record"></pre>
+        </div>
+        <div>
+          <h2>Document Type Definition</h2>
+          <p class="meta" style="color:var(--muted)">From <code>data/books.dtd</code>: the order and nesting of elements.</p>
+<pre class="code"><span class="c">&lt;!-- A catalogue holds one or more books --&gt;</span>
+&lt;!ELEMENT <span class="t">catalogue</span> (book+)&gt;
+
+&lt;!ELEMENT <span class="t">book</span> (title, authors, publisher,
+                year, category, language,
+                description)&gt;
+&lt;!ATTLIST <span class="t">book</span> <span class="a">id</span> ID #REQUIRED&gt;
+
+&lt;!ELEMENT <span class="t">title</span>       (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">authors</span>     (author+)&gt;
+&lt;!ELEMENT <span class="t">author</span>      (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">publisher</span>   (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">year</span>        (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">category</span>    (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">language</span>    (#PCDATA)&gt;
+&lt;!ELEMENT <span class="t">description</span> (#PCDATA)&gt;</pre>
+        </div>
+      </div>
+
+      <!-- Rules for valid book information (req 12) -->
+      <h2>Rules for valid book information</h2>
+      <p>These rules are enforced by the XML Schema <code>data/books.xsd</code> and checked again by the website's script.</p>
+      <ol class="rules">
+        <li><strong>Unique Book ID:</strong> every <code>&lt;book&gt;</code> must have an <code>id</code> attribute made of
+          <code>BK</code> followed by exactly three digits (for example <code>BK007</code>). No two books may share an ID.</li>
+        <li><strong>Title required:</strong> <code>&lt;title&gt;</code> must be present and must not be empty.</li>
+        <li><strong>At least one author:</strong> <code>&lt;authors&gt;</code> must contain one or more non-empty
+          <code>&lt;author&gt;</code> elements. Co-authors each get their own element.</li>
+        <li><strong>Publisher required:</strong> <code>&lt;publisher&gt;</code> must not be empty.</li>
+        <li><strong>Valid year:</strong> <code>&lt;year&gt;</code> must be a four-digit year between 1450 (the printing press) and
+          <span id="rule-max-year">the current year</span>.</li>
+        <li><strong>Known category:</strong> <code>&lt;category&gt;</code> must be one of: <span id="rule-categories"></span>.</li>
+        <li><strong>Known language:</strong> <code>&lt;language&gt;</code> must be one of: <span id="rule-languages"></span>.</li>
+        <li><strong>Useful description:</strong> <code>&lt;description&gt;</code> must be between 20 and 500 characters long.</li>
+        <li><strong>Complete and in order:</strong> every element listed above must appear exactly in the order shown in the DTD.</li>
+        <li><strong>Well-formed XML:</strong> every tag must be closed, correctly nested, and special characters such as
+          <code>&amp;</code> must be written as <code>&amp;amp;</code>.</li>
+      </ol>
+
+      <h2>Validation check of the sample collection</h2>
+      <p class="count-note" id="validation-summary" aria-live="polite"></p>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table id="validation-table">
+          <thead><tr><th scope="col">Book ID</th><th scope="col">Title</th><th scope="col">Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sample-note">
+        <p><strong>Sample collection notice:</strong> The catalogue shown on this website is a sample collection of
+          <span class="js-total">18</span> book records created for a student project. It is not a real library
+          or shop inventory, and the records are for demonstration only.</p>
+        <p>All records are stored in <code>data/books.xml</code> and checked against <code>books.dtd</code> and <code>books.xsd</code>.</p>
+      </div>
+      <div>
+        <p><a href="index.html">&larr; Return to Book Records Home</a></p>
+        <p>Project 17 &middot; XML Book Records</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/books-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!--
+  books.dtd - Document Type Definition for XML Book Records
+  Describes which elements a book record must contain and in what order.
+-->
+
+<!ELEMENT catalogue (book+)>
+<!ATTLIST catalogue
+  name CDATA #REQUIRED
+  type (sample|live) "sample">
+
+<!-- One book record: all child elements are required, in this order -->
+<!ELEMENT book (title, authors, publisher, year, category, language, description)>
+<!ATTLIST book
+  id ID #REQUIRED>
+
+<!ELEMENT title       (#PCDATA)>
+<!ELEMENT authors     (author+)>
+<!ELEMENT author      (#PCDATA)>
+<!ELEMENT publisher   (#PCDATA)>
+<!ELEMENT year        (#PCDATA)>
+<!ELEMENT category    (#PCDATA)>
+<!ELEMENT language    (#PCDATA)>
+<!ELEMENT description (#PCDATA)>

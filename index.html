@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Home page of the XML Book Records sample collection.">
+  <title>Home | XML Book Records</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <!-- ===== Header & navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" title="Back to the Book Records home page">
+        <span class="brand-mark">&lt;/&gt;</span> XML Book Records
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="catalogue.html">Catalogue</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Book Details</a></li>
+        <li><a href="authors.html">Authors</a></li>
+        <li><a href="structure.html">Record Structure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <div class="container">
+      <noscript><p class="notice">Please enable JavaScript to load the book records from the XML file.</p></noscript>
+
+      <!-- Introduction to the collection (req 1) -->
+      <section class="hero">
+        <div>
+          <span class="tag">Sample collection</span>
+          <h1>Welcome to XML Book Records</h1>
+          <p class="lead">This website organises a small sample collection of books stored as structured XML records.
+            Every book has a unique identifier, title, author, publisher, publication year, category, language and a
+            short description. Browse the full catalogue, explore books by category, year or author, and open any
+            record to see its complete details.</p>
+          <div class="btn-row">
+            <a class="btn" href="catalogue.html">Browse the catalogue</a>
+            <a class="btn secondary" href="book.html">View a book</a>
+            <a class="btn secondary" href="structure.html">How a record is built</a>
+          </div>
+        </div>
+        <div class="hero-books" id="hero-books" aria-hidden="true"></div>
+      </section>
+
+      <!-- Total number of books (req 16) -->
+      <section aria-labelledby="stats-heading">
+        <h2 id="stats-heading">The collection at a glance</h2>
+        <div class="stats">
+          <div class="stat"><div class="num" id="stat-total">&ndash;</div><div class="label">Total books in the sample collection</div></div>
+          <div class="stat"><div class="num" id="stat-categories">&ndash;</div><div class="label">Categories</div></div>
+          <div class="stat"><div class="num" id="stat-authors">&ndash;</div><div class="label">Authors</div></div>
+          <div class="stat"><div class="num" id="stat-span" style="font-size:1.5rem">&ndash;</div><div class="label">Publication years covered</div></div>
+          <div class="stat"><div class="num" id="stat-languages" style="font-size:1.3rem">&ndash;</div><div class="label">Languages</div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cat-heading">
+        <h2 id="cat-heading">Browse by category</h2>
+        <div class="grid" id="category-overview"></div>
+      </section>
+
+      <section aria-labelledby="guide-heading">
+        <h2 id="guide-heading">What you can do here</h2>
+        <div class="grid">
+          <article class="card"><h3><a href="catalogue.html">Full catalogue</a></h3><p class="meta">A table of every book record. Filter by publication year, search, and sort by any column.</p></article>
+          <article class="card"><h3><a href="categories.html">Categories</a></h3><p class="meta">Books grouped into Fiction, Science, Technology, History and Biography.</p></article>
+          <article class="card"><h3><a href="book.html">Book details</a></h3><p class="meta">Pick one book from a list to see its full record and description.</p></article>
+          <article class="card"><h3><a href="authors.html">Authors</a></h3><p class="meta">Choose an author to list every book they wrote in the collection.</p></article>
+          <article class="card"><h3><a href="structure.html">Record structure</a></h3><p class="meta">How a book record is laid out in XML, and the rules that make it valid.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sample-note">
+        <p><strong>Sample collection notice:</strong> The catalogue shown on this website is a sample collection of
+          <span class="js-total">18</span> book records created for a student project. It is not a real library
+          or shop inventory, and the records are for demonstration only.</p>
+        <p>All records are stored in <code>data/books.xml</code> and checked against <code>books.dtd</code> and <code>books.xsd</code>.</p>
+      </div>
+      <div>
+        <p><a href="index.html">&larr; Return to Book Records Home</a></p>
+        <p>Project 17 &middot; XML Book Records</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/books-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

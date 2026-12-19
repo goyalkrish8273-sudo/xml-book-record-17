@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Table of all sample book records, with a filter by publication year.">
+  <title>Catalogue | XML Book Records</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="catalogue">
+
+  <!-- ===== Header & navigation (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" title="Back to the Book Records home page">
+        <span class="brand-mark">&lt;/&gt;</span> XML Book Records
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogue.html" aria-current="page">Catalogue</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Book Details</a></li>
+        <li><a href="authors.html">Authors</a></li>
+        <li><a href="structure.html">Record Structure</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumb">
+    <a href="index.html">&larr; Book Records Home</a> &nbsp;/&nbsp; <span id="crumb-current">Catalogue</span>
+  </div>
+
+  <main>
+    <div class="container">
+      <noscript><p class="notice">Please enable JavaScript to load the book records from the XML file.</p></noscript>
+
+      <h1>Book Catalogue</h1>
+      <p class="lead">Every record in the sample collection, read from <code>books.xml</code>.
+        The collection holds <strong><span id="total-books">&ndash;</span> books</strong> in total.</p>
+
+      <!-- View books by a selected year (req 17) -->
+      <form class="controls" onsubmit="return false" aria-label="Filter the catalogue">
+        <div class="control">
+          <label for="year-filter">Publication year</label>
+          <select id="year-filter"></select>
+        </div>
+        <div class="control">
+          <label for="search">Search title, author or ID</label>
+          <input type="search" id="search" placeholder="e.g. Narayan or BK011">
+        </div>
+        <button type="button" class="btn secondary" id="clear-filters">Show all</button>
+        <span class="count-note" id="result-count" aria-live="polite"></span>
+      </form>
+
+      <!-- Complete book list table (req 2, 9) -->
+      <div class="table-wrap">
+        <table id="book-table">
+          <caption id="table-caption">Complete list of book records</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending"><button data-sort="id">Book ID<span class="arrow"> ▲</span></button></th>
+              <th scope="col"><button data-sort="title">Title<span class="arrow"></span></button></th>
+              <th scope="col"><button data-sort="authors">Author(s)<span class="arrow"></span></button></th>
+              <th scope="col"><button data-sort="publisher">Publisher<span class="arrow"></span></button></th>
+              <th scope="col"><button data-sort="year">Year<span class="arrow"></span></button></th>
+              <th scope="col"><button data-sort="category">Category<span class="arrow"></span></button></th>
+              <th scope="col"><button data-sort="language">Language<span class="arrow"></span></button></th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="meta" style="color:var(--muted);font-size:.9rem">Tip: click a column heading to sort, or click a year to see all books from that year.</p>
+    </div>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="sample-note">
+        <p><strong>Sample collection notice:</strong> The catalogue shown on this website is a sample collection of
+          <span class="js-total">18</span> book records created for a student project. It is not a real library
+          or shop inventory, and the records are for demonstration only.</p>
+        <p>All records are stored in <code>data/books.xml</code> and checked against <code>books.dtd</code> and <code>books.xsd</code>.</p>
+      </div>
+      <div>
+        <p><a href="index.html">&larr; Return to Book Records Home</a></p>
+        <p>Project 17 &middot; XML Book Records</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/books-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
